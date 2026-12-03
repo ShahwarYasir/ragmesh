@@ -29,7 +29,7 @@ def load_corpus() -> list[Document]:
         documents.append(
             Document(
                 page_content=path.read_text(),
-                metadata={"source": str(path.relative_to(REPO_ROOT))},
+                metadata={"source": path.relative_to(REPO_ROOT).as_posix()},
             )
         )
     return documents
