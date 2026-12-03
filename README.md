@@ -118,7 +118,7 @@ uv run python eval/run_eval.py --k 4
 uv run python eval/run_eval.py --k 4 --questions eval/questions_keyword.json
 ```
 
-Results and caveats are in [docs/EVALUATION.md](docs/EVALUATION.md). They are kept
+Results and caveats are in [docs/EVALUATION.md](project-docs/EVALUATION.md). They are kept
 outside this file on purpose: the README is part of the indexed corpus, so editing it
 changes the chunks and can shift the numbers.
 
