@@ -7,4 +7,8 @@ from ragmesh.config import settings
 
 
 def get_chat_model() -> BaseChatModel:
-    return init_chat_model(settings.llm_model, model_provider=settings.llm_provider)
+        return init_chat_model(
+        settings.llm_model,
+        model_provider=settings.llm_provider,
+        max_tokens=settings.llm_max_tokens,
+    )

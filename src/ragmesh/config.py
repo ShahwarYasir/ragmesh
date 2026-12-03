@@ -12,6 +12,7 @@ class Settings(BaseSettings):
 
     llm_provider: str = "anthropic"
     llm_model: str = "claude-sonnet-4-5-20250929"
+    llm_max_tokens: int = 1500
 
     mcp_server_url: str = "http://localhost:8000/mcp"
 

@@ -29,3 +29,20 @@ async def test_search_documents_tool_call_returns_result() -> None:
         result = await client.call_tool("search_documents_tool", {"query": "MCP transport"})
 
     assert not result.isError
+
+
+@pytest.mark.asyncio
+async def test_search_documents_tool_caps_k(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[int] = []
+
+    def _record(query: str, k: int = 4) -> list[dict[str, str]]:
+        seen.append(k)
+        return [{"source": "README.md", "content": "stub"}]
+
+    monkeypatch.setattr("ragmesh.mcp_server.server.search_documents", _record)
+
+    async with create_connected_server_and_client_session(mcp._mcp_server) as client:
+        await client.call_tool("search_documents_tool", {"query": "ADR", "k": 10})
+        await client.call_tool("search_documents_tool", {"query": "ADR", "k": 0})
+
+    assert seen == [4, 1]
