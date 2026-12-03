@@ -1,0 +1,22 @@
+[
+  {"q": "Why can't stdio be used for the MCP transport here?", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "Docker network boundary"},
+  {"q": "Which MCP spec revision superseded SSE?", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "2025-03-26"},
+  {"q": "What is the cost of using streamable-http compared to stdio?", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "health check"},
+  {"q": "When should the transport decision be revisited?", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "changes transports again"},
+  {"q": "Which FastMCP implementation does ragmesh use?", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "official SDK"},
+  {"q": "What is the jlowin fastmcp package?", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "PrefectHQ"},
+  {"q": "Why prefer the standard SDK over a nicer third-party wrapper?", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "better signal"},
+  {"q": "What downside of the official SDK was accepted?", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "more boilerplate"},
+  {"q": "Which embedding model does ragmesh use?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "all-MiniLM-L6-v2"},
+  {"q": "Why not use Pinecone or Weaviate?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "over-engineering"},
+  {"q": "When is the FAISS index built?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "Docker image build time"},
+  {"q": "How many secrets does docker compose up need?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "exactly one secret"},
+  {"q": "What happens if I edit the docs after building the image?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "docker compose up --build"},
+  {"q": "Is FAISS on local disk suitable for production scale?", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "not how retrieval would be done at production scale"},
+  {"q": "What is the sample corpus?", "source": "README.md", "must_contain": "own documentation"},
+  {"q": "How do I run the unit tests?", "source": "README.md", "must_contain": "uv run pytest tests/unit"},
+  {"q": "Which port does the agent API listen on and how do I call it?", "source": "README.md", "must_contain": "localhost:8080/chat"},
+  {"q": "Which LLM providers are supported?", "source": "README.md", "must_contain": "Provider-agnostic"},
+  {"q": "Are the agent and the retrieval server in the same process?", "source": "README.md", "must_contain": "separate containers"},
+  {"q": "How do I build the index outside Docker?", "source": "README.md", "must_contain": "ragmesh.ingest"}
+]

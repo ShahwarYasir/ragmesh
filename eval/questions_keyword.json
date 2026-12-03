@@ -1,0 +1,16 @@
+[
+  {"q": "jlowin", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "PrefectHQ"},
+  {"q": "PrefectHQ fastmcp", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "PrefectHQ"},
+  {"q": "2025-03-26 spec revision", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "2025-03-26"},
+  {"q": "all-MiniLM-L6-v2", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "all-MiniLM-L6-v2"},
+  {"q": "langchain-huggingface", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "langchain-huggingface"},
+  {"q": "Pinecone Weaviate", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "over-engineering"},
+  {"q": "langchain-mcp-adapters", "source": "project-docs/adr/0002-fastmcp-official-sdk-vs-jlowin.md", "must_contain": "langchain-mcp-adapters"},
+  {"q": "stdin stdout pipes", "source": "project-docs/adr/0001-mcp-transport-streamable-http.md", "must_contain": "stdin/stdout"},
+  {"q": "uv sync --all-extras", "source": "README.md", "must_contain": "uv sync --all-extras"},
+  {"q": "uv run mypy src", "source": "README.md", "must_contain": "uv run mypy src"},
+  {"q": "RAGMESH_MCP_SERVER_URL", "source": "README.md", "must_contain": "RAGMESH_MCP_SERVER_URL"},
+  {"q": "ANTHROPIC_API_KEY OPENAI_API_KEY", "source": "README.md", "must_contain": "ANTHROPIC_API_KEY"},
+  {"q": "agent-api mcp-server containers Docker network", "source": "README.md", "must_contain": "separate containers"},
+  {"q": "docker compose up --build", "source": "project-docs/adr/0003-local-embeddings-faiss-vs-managed-vector-db.md", "must_contain": "docker compose up --build"}
+]
