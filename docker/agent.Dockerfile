@@ -6,7 +6,7 @@ RUN pip install --no-cache-dir uv
 
 COPY pyproject.toml uv.lock README.md ./
 COPY src/ src/
-RUN uv sync --frozen --no-dev --extra anthropic --extra openai
+RUN uv sync --frozen --no-dev --extra anthropic --extra openai --extra groq --extra tracing
 
 EXPOSE 8080
 

@@ -49,6 +49,36 @@ library code; it still needs a running MCP retrieval server (`RAGMESH_MCP_SERVER
 to talk to, since retrieval is a real network service, not a bundled dependency.
 `docker compose up` above is the fastest way to get both pieces running together.
 
+## Extensions in this fork
+
+Added on top of upstream ragmesh (original work by Sahil Bali, Apache-2.0):
+
+1. **Hybrid retrieval inside the MCP server.** `retrieval.py` now supports `vector`, `bm25`
+   and `hybrid` modes. Hybrid fuses the FAISS ranking and a BM25 ranking with Reciprocal
+   Rank Fusion (`score = sum of 1 / (60 + rank)`). The agent still sees one
+   `search_documents_tool`; the mode is server-side config (`RAGMESH_RETRIEVAL_MODE`,
+   default `hybrid`). BM25 is built from the chunks already stored in the FAISS docstore,
+   so there is no extra index file.
+2. **Langfuse tracing.** One trace per `POST /chat`, with the MCP retrieval call visible as
+   its own span (query, retrieved chunks, latency). Off by default; set `LANGFUSE_PUBLIC_KEY`
+   and `LANGFUSE_SECRET_KEY` to enable. See `src/ragmesh/tracing.py`.
+3. **Groq support** via `RAGMESH_LLM_PROVIDER=groq` (optional `groq` extra), so the whole
+   stack runs on a free LLM key.
+4. **Retrieval eval.** `eval/run_eval.py` compares the three modes on 19 labelled questions
+   (hit rate @k and MRR): `uv run python eval/run_eval.py --k 4`.
+
+### Results
+
+| Mode | Hit@4 | MRR |
+|---|---|---|
+| vector | TODO | TODO |
+| bm25 | TODO | TODO |
+| hybrid | TODO | TODO |
+
+### Trace screenshot
+
+TODO: add a Langfuse trace screenshot showing the agent steps and the MCP call span.
+
 ## Local development
 
 ```bash

@@ -7,7 +7,7 @@ from ragmesh.api import app, get_agent
 
 
 class _StubAgent:
-    async def ainvoke(self, inputs: dict) -> dict:
+    async def ainvoke(self, inputs: dict, config: dict | None = None) -> dict:
         return {"messages": [*inputs["messages"], AIMessage(content="stub answer")]}
 
 

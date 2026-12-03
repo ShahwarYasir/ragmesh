@@ -1,7 +1,9 @@
 """Environment-driven settings — single source of truth for provider/model/paths."""
 
 from pathlib import Path
+from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +21,14 @@ class Settings(BaseSettings):
     chunk_size: int = 500
     chunk_overlap: int = 50
     retrieval_k: int = 4
+    retrieval_mode: Literal["vector", "bm25", "hybrid"] = "hybrid"
+
+    # Optional Langfuse tracing: on only when both keys are set (standard LANGFUSE_* env vars).
+    langfuse_public_key: str = Field(default="", validation_alias="LANGFUSE_PUBLIC_KEY")
+    langfuse_secret_key: str = Field(default="", validation_alias="LANGFUSE_SECRET_KEY")
+    langfuse_host: str = Field(
+        default="https://cloud.langfuse.com", validation_alias="LANGFUSE_HOST"
+    )
 
 
 settings = Settings()

@@ -9,6 +9,7 @@ from langchain_core.messages import HumanMessage
 from pydantic import BaseModel
 
 from ragmesh.agent import build_agent
+from ragmesh.tracing import get_run_config
 
 
 class AppState:
@@ -41,7 +42,9 @@ def get_agent() -> Any:
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat(request: ChatRequest, agent: Any = Depends(get_agent)) -> ChatResponse:  # noqa: B008
-    result = await agent.ainvoke({"messages": [HumanMessage(content=request.question)]})
+    result = await agent.ainvoke(
+        {"messages": [HumanMessage(content=request.question)]}, config=get_run_config()
+    )
     answer = result["messages"][-1].content
     return ChatResponse(answer=answer)
 
