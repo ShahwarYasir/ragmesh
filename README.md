@@ -124,7 +124,7 @@ changes the chunks and can shift the numbers.
 
 ## Tracing
 
-![Langfuse trace](project-docs/langfuse-trace.png)
+![Langfuse trace](project-docs/langfuse-trace.PNG)
 
 A trace for the question "Compare the three ADRs". The model asked for `k=200` and the
 MCP server returned 4 chunks. Each search call took about 0.3 s, and most of the total
